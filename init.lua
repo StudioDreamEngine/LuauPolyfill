@@ -464,6 +464,7 @@ PrintCallback = nil
 PrintLogs = {}
 
 local esc = string.char(27, 91)
+local fused = love and love.filesystem.isFused() or false
 
 -- Edit of the print function that supports printing tables
 function InternalPrint(IsVerbose, External, Color, ...)
@@ -473,7 +474,7 @@ function InternalPrint(IsVerbose, External, Color, ...)
 	local PrintedFrom = string.split(string.split(debug.traceback("",3), "\n")[3],":") -- Get the path, no line number
 
 	local Path = string.sub(PrintedFrom[1], 2)
-	local LineNumber = love.filesystem.isFused() and "0" or PrintedFrom[2]
+	local LineNumber = fused and "0" or PrintedFrom[2]
 
 	for _, Arg in pairs(PrintTable) do
 		-- This feels fucking cursed for some reason
