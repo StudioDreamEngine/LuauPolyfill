@@ -26,7 +26,7 @@
 	IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 	CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-	Version 1.3.2
+	Version 1.3.3
 ]]
 
 -- CHANGE THESE!!!
@@ -138,6 +138,11 @@ local FreezedTables = {}
 
 -- Table --
 do
+	function  table.getToString(Table)
+		local Metatable = getmetatable(Table)
+		return Metatable and (Metatable.__tostring or (Metatable.__metatable and Metatable.__metatable.__tostring))
+	end
+	
 	-- REALLY GARBAGE table formatter, you are happy to contiribute and make it better
 	function table.format(Table, _RecurseData)
 		-- Optional Variables
@@ -164,7 +169,7 @@ do
 
 			-- Handle the value side
 			if type(v) == "table" then -- Parse Table
-				local TableToString = v.__tostring
+				local TableToString = table.getToString(v)
 			
 				if TableToString then
 					local success, message = pcall(TableToString, v)
